@@ -1,13 +1,50 @@
 [
   {
-    "name": "Egg Rice",
-    "ingredients": [
-      "egg",
-      "rice"
-    ],
-    "steps": [
-      "cook rice",
-      "add egg"
-    ]
+    "name": "Garlic Egg Fried Rice",
+    "time_minutes": 15,
+    "ingredients": ["rice", "egg", "garlic", "soy sauce", "oil"],
+    "notes": "Fast, flexible, and good for using leftover rice."
+  },
+  {
+    "name": "Tomato Egg Stir Fry",
+    "time_minutes": 12,
+    "ingredients": ["tomato", "egg", "garlic", "oil", "salt"],
+    "notes": "Simple Chinese home-style dish with very few ingredients."
+  },
+  {
+    "name": "Chicken Tomato Pasta",
+    "time_minutes": 25,
+    "ingredients": ["chicken", "tomato", "pasta", "garlic", "oil"],
+    "notes": "Balanced weeknight meal using pantry staples."
+  },
+  {
+    "name": "Vegetable Omelet",
+    "time_minutes": 10,
+    "ingredients": ["egg", "onion", "bell pepper", "salt", "oil"],
+    "notes": "Good fallback when ingredients are mixed and limited."
+  },
+  {
+    "name": "Soy Garlic Chicken Skillet",
+    "time_minutes": 20,
+    "ingredients": ["chicken", "garlic", "soy sauce", "oil", "pepper"],
+    "notes": "Savory skillet meal that works with rice or bread."
+  },
+  {
+    "name": "Cheesy Egg Toast",
+    "time_minutes": 8,
+    "ingredients": ["egg", "bread", "cheese", "butter", "pepper"],
+    "notes": "Great for breakfast or a quick snack."
+  },
+  {
+    "name": "Simple Veggie Soup",
+    "time_minutes": 25,
+    "ingredients": ["carrot", "potato", "onion", "water", "salt"],
+    "notes": "Budget friendly and easy to adapt with leftovers."
+  },
+  {
+    "name": "Mushroom Garlic Noodles",
+    "time_minutes": 18,
+    "ingredients": ["mushroom", "noodles", "garlic", "soy sauce", "oil"],
+    "notes": "Quick noodle dish with pantry ingredients."
   }
 ]

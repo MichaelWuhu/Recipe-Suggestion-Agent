@@ -1,22 +1,116 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickWasteLess</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f3; color: #1a1a18; min-height: 100vh; padding: 2rem 1rem; }
+    .container { max-width: 680px; margin: 0 auto; }
+    header { margin-bottom: 2rem; }
+    header h1 { font-size: 26px; font-weight: 600; color: #1a1a18; margin-bottom: 4px; }
+    header p { font-size: 14px; color: #5f5e5a; }
+    .card { background: #ffffff; border: 0.5px solid rgba(0,0,0,0.12); border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; }
+    .card .card-label { font-size: 13px; color: #5f5e5a; display: block; margin-bottom: 6px; }
+    input[type="text"] { width: 100%; padding: 8px 12px; font-size: 14px; border: 0.5px solid rgba(0,0,0,0.2); border-radius: 8px; background: #fff; color: #1a1a18; outline: none; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; min-height: 36px; align-items: center; margin-bottom: 10px; }
+    .tag { background: #f1efe8; border: 0.5px solid rgba(0,0,0,0.15); border-radius: 20px; padding: 4px 10px 4px 12px; font-size: 13px; color: #1a1a18; display: flex; align-items: center; gap: 6px; }
+    .tag-remove { cursor: pointer; font-size: 15px; color: #888780; line-height: 1; border: none; background: none; padding: 0; }
+    .input-row { display: flex; gap: 8px; }
+    .input-row input { flex: 1; }
+    .run-btn { width: 100%; padding: 11px; font-size: 15px; font-weight: 500; cursor: pointer; border: 0.5px solid rgba(0,0,0,0.2); border-radius: 8px; background: #1a1a18; color: #fff; margin-bottom: 1.5rem; }
+    .recipe-card { background: #fff; border: 0.5px solid rgba(0,0,0,0.12); border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; }
+    .recipe-name { font-size: 16px; font-weight: 600; }
+    .reasoning { font-size: 13px; color: #5f5e5a; line-height: 1.65; padding-top: 10px; }
+    .error-box { font-size: 13px; color: #a32d2d; background: #fcebeb; border-radius: 8px; padding: 12px 16px; margin-bottom: 1rem; border: 0.5px solid #f09595; }
+  </style>
+</head>
 <body>
-<h1>Recipe Generator</h1>
-<input id="ingredients" placeholder="Enter ingredients"/>
-<button onclick="generate()">Generate</button>
-<pre id="output"></pre>
-<script>
-async function generate(){
- const ingredients=document.getElementById("ingredients").value;
- const res=await fetch("http://localhost:8000/generate-recipe",{
-  method:"POST",
-  headers:{"Content-Type":"application/json"},
-  body:JSON.stringify({ingredients})
- });
- const data=await res.json();
- document.getElementById("output").innerText=JSON.stringify(data,null,2);
-}
-</script>
+  <div class="container">
+    <header>
+      <h1>🥗 QuickWasteLess</h1>
+      <p>食材を入力すると、30分以内で作れるレシピを3つ提案します</p>
+    </header>
+
+    <div class="card">
+      <span class="card-label">食材を入力（3〜5個）</span>
+      <div class="tag-row" id="tag-row">
+        <span style="font-size:13px; color:#888780;">食材を追加してください...</span>
+      </div>
+      <div class="input-row">
+        <input type="text" id="ing-input" placeholder="例: chicken, tomato, egg..." />
+        <button onclick="addTag()">追加</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-label">追加条件（任意）</span>
+      <input type="text" id="prefs" placeholder="例: high protein, vegetarian, spicy" />
+    </div>
+
+    <button class="run-btn" id="run-btn" onclick="runAgent()">レシピを提案する →</button>
+    <div id="output"></div>
+  </div>
+
+  <script>
+    window._ingredients = [];
+    const API_BASE = 'http://localhost:8000';
+    window.addTag = function() {
+      const input = document.getElementById('ing-input');
+      const val = input.value.trim();
+      if (!val) return;
+      if (window._ingredients.length >= 5) return showError('食材は最大5個までです。');
+      if (window._ingredients.map(i => i.toLowerCase()).includes(val.toLowerCase())) {
+        input.value = '';
+        return;
+      }
+      window._ingredients.push(val);
+      renderTags();
+      input.value = '';
+      input.focus();
+    };
+    document.getElementById('ing-input').addEventListener('keydown', e => { if (e.key === 'Enter') window.addTag(); });
+    window.removeTag = function(i) { window._ingredients.splice(i, 1); renderTags(); };
+    function renderTags() {
+      const row = document.getElementById('tag-row');
+      if (!window._ingredients.length) return row.innerHTML = '<span style="font-size:13px; color:#888780;">食材を追加してください...</span>';
+      row.innerHTML = window._ingredients.map((t, i) => `<span class="tag">${t}<button class="tag-remove" onclick="window.removeTag(${i})">×</button></span>`).join('');
+    }
+    function showError(msg) { document.getElementById('output').innerHTML = `<div class="error-box">${msg}</div>`; }
+    async function runAgent() {
+      const out = document.getElementById('output');
+      const btn = document.getElementById('run-btn');
+      const preferences = document.getElementById('prefs').value.trim();
+      const ingredients = window._ingredients;
+      out.innerHTML = '';
+      if (ingredients.length < 3) return showError('食材を3個以上入力してください。');
+      btn.disabled = true;
+      btn.textContent = 'AIがレシピを考えています...';
+      try {
+        const res = await fetch(`${API_BASE}/generate-recipe`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ingredients, preferences })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Request failed');
+        renderResults(data.recipes, data.retrieved_candidates || []);
+      } catch (e) {
+        showError('エラー: ' + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'レシピを提案する →';
+      }
+    }
+    function renderResults(recipes, candidates) {
+      const out = document.getElementById('output');
+      let html = candidates.length ? `<div class="card"><div class="card-label">Retrieved candidates</div><div>${candidates.join(', ')}</div></div>` : '';
+      recipes.forEach((r, idx) => {
+        html += `<div class="recipe-card"><div class="recipe-name">${idx + 1}. ${r.recipe_name}</div><div class="reasoning">${r.reasoning}<br><br><strong>Matched:</strong> ${(r.matched_ingredients || []).join(', ')}<br><strong>Staples:</strong> ${(r.staples_used || []).join(', ')}<br><strong>Missing:</strong> ${(r.missing_ingredients || []).join(', ')}<br><strong>Time:</strong> ${r.time_minutes} min</div></div>`;
+      });
+      out.innerHTML = html;
+    }
+  </script>
 </body>
 </html>
