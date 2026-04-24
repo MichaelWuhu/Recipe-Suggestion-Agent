@@ -1,50 +1,182 @@
 [
   {
-    "name": "Garlic Egg Fried Rice",
+    "name": "Garlic Butter Chicken",
+    "ingredients": ["chicken", "garlic", "butter"],
+    "time_minutes": 25,
+    "cuisine": "American",
+    "diet_tags": ["high-protein"],
+    "meal_type": "dinner",
+    "instructions_summary": "Pan-sear chicken with garlic and butter until golden and cooked through."
+  },
+  {
+    "name": "Egg Fried Rice",
+    "ingredients": ["rice", "egg", "soy sauce"],
     "time_minutes": 15,
-    "ingredients": ["rice", "egg", "garlic", "soy sauce", "oil"],
-    "notes": "Fast, flexible, and good for using leftover rice."
+    "cuisine": "Asian",
+    "diet_tags": [],
+    "meal_type": "dinner",
+    "instructions_summary": "Stir-fry rice with scrambled egg and soy sauce until heated through."
   },
   {
-    "name": "Tomato Egg Stir Fry",
-    "time_minutes": 12,
-    "ingredients": ["tomato", "egg", "garlic", "oil", "salt"],
-    "notes": "Simple Chinese home-style dish with very few ingredients."
-  },
-  {
-    "name": "Chicken Tomato Pasta",
-    "time_minutes": 25,
-    "ingredients": ["chicken", "tomato", "pasta", "garlic", "oil"],
-    "notes": "Balanced weeknight meal using pantry staples."
-  },
-  {
-    "name": "Vegetable Omelet",
-    "time_minutes": 10,
-    "ingredients": ["egg", "onion", "bell pepper", "salt", "oil"],
-    "notes": "Good fallback when ingredients are mixed and limited."
-  },
-  {
-    "name": "Soy Garlic Chicken Skillet",
+    "name": "Tomato Pasta",
+    "ingredients": ["pasta", "tomato", "garlic"],
     "time_minutes": 20,
-    "ingredients": ["chicken", "garlic", "soy sauce", "oil", "pepper"],
-    "notes": "Savory skillet meal that works with rice or bread."
+    "cuisine": "Italian",
+    "diet_tags": ["vegetarian"],
+    "meal_type": "dinner",
+    "instructions_summary": "Cook pasta and toss with sautéed garlic and tomato sauce."
   },
   {
-    "name": "Cheesy Egg Toast",
-    "time_minutes": 8,
-    "ingredients": ["egg", "bread", "cheese", "butter", "pepper"],
-    "notes": "Great for breakfast or a quick snack."
+    "name": "Chicken Stir Fry",
+    "ingredients": ["chicken", "broccoli", "soy sauce"],
+    "time_minutes": 20,
+    "cuisine": "Asian",
+    "diet_tags": ["high-protein"],
+    "meal_type": "dinner",
+    "instructions_summary": "Stir-fry chicken and broccoli with soy sauce until cooked."
   },
   {
-    "name": "Simple Veggie Soup",
-    "time_minutes": 25,
-    "ingredients": ["carrot", "potato", "onion", "water", "salt"],
-    "notes": "Budget friendly and easy to adapt with leftovers."
+    "name": "Cheese Omelet",
+    "ingredients": ["egg", "cheese"],
+    "time_minutes": 10,
+    "cuisine": "French",
+    "diet_tags": ["vegetarian"],
+    "meal_type": "breakfast",
+    "instructions_summary": "Cook beaten eggs and fold in melted cheese."
   },
   {
-    "name": "Mushroom Garlic Noodles",
-    "time_minutes": 18,
-    "ingredients": ["mushroom", "noodles", "garlic", "soy sauce", "oil"],
-    "notes": "Quick noodle dish with pantry ingredients."
+    "name": "Grilled Cheese Sandwich",
+    "ingredients": ["bread", "cheese", "butter"],
+    "time_minutes": 10,
+    "cuisine": "American",
+    "diet_tags": ["vegetarian"],
+    "meal_type": "lunch",
+    "instructions_summary": "Grill buttered bread with cheese until crispy and melted."
+  },
+  {
+    "name": "Chicken Quesadilla",
+    "ingredients": ["chicken", "cheese", "tortilla"],
+    "time_minutes": 15,
+    "cuisine": "Mexican",
+    "diet_tags": ["high-protein"],
+    "meal_type": "lunch",
+    "instructions_summary": "Cook chicken with cheese in tortilla until crispy."
+  },
+  {
+    "name": "Vegetable Stir Fry",
+    "ingredients": ["broccoli", "carrot", "soy sauce"],
+    "time_minutes": 15,
+    "cuisine": "Asian",
+    "diet_tags": ["vegetarian"],
+    "meal_type": "dinner",
+    "instructions_summary": "Stir-fry vegetables with soy sauce until tender."
+  },
+  {
+    "name": "Spaghetti Aglio e Olio",
+    "ingredients": ["pasta", "garlic", "olive oil"],
+    "time_minutes": 15,
+    "cuisine": "Italian",
+    "diet_tags": ["vegetarian"],
+    "meal_type": "dinner",
+    "instructions_summary": "Toss pasta with garlic sautéed in olive oil."
+  },
+  {
+    "name": "Chicken Rice Bowl",
+    "ingredients": ["chicken", "rice", "soy sauce"],
+    "time_minutes": 20,
+    "cuisine": "Asian",
+    "diet_tags": ["high-protein"],
+    "meal_type": "dinner",
+    "instructions_summary": "Serve cooked chicken over rice with soy sauce."
+  },
+  {
+    "name": "Tuna Salad",
+    "ingredients": ["tuna", "mayonnaise", "onion"],
+    "time_minutes": 10,
+    "cuisine": "American",
+    "diet_tags": ["high-protein"],
+    "meal_type": "lunch",
+    "instructions_summary": "Mix tuna with mayo and chopped onion."
+  },
+  {
+    "name": "Egg Toast",
+    "ingredients": ["egg", "bread"],
+    "time_minutes": 10,
+    "cuisine": "American",
+    "diet_tags": [],
+    "meal_type": "breakfast",
+    "instructions_summary": "Cook egg and serve on toasted bread."
+  },
+  {
+    "name": "Beef Tacos",
+    "ingredients": ["beef", "tortilla", "cheese"],
+    "time_minutes": 20,
+    "cuisine": "Mexican",
+    "diet_tags": ["high-protein"],
+    "meal_type": "dinner",
+    "instructions_summary": "Cook beef and assemble tacos with cheese."
+  },
+  {
+    "name": "Chicken Caesar Wrap",
+    "ingredients": ["chicken", "lettuce", "tortilla"],
+    "time_minutes": 15,
+    "cuisine": "American",
+    "diet_tags": ["high-protein"],
+    "meal_type": "lunch",
+    "instructions_summary": "Wrap chicken and lettuce in tortilla with dressing."
+  },
+  {
+    "name": "Veggie Omelet",
+    "ingredients": ["egg", "spinach", "tomato"],
+    "time_minutes": 12,
+    "cuisine": "French",
+    "diet_tags": ["vegetarian"],
+    "meal_type": "breakfast",
+    "instructions_summary": "Cook eggs with vegetables until set."
+  },
+  {
+    "name": "Garlic Shrimp",
+    "ingredients": ["shrimp", "garlic", "butter"],
+    "time_minutes": 10,
+    "cuisine": "Seafood",
+    "diet_tags": ["high-protein"],
+    "meal_type": "dinner",
+    "instructions_summary": "Cook shrimp with garlic and butter quickly over heat."
+  },
+  {
+    "name": "Chicken Sandwich",
+    "ingredients": ["chicken", "bread", "lettuce"],
+    "time_minutes": 15,
+    "cuisine": "American",
+    "diet_tags": ["high-protein"],
+    "meal_type": "lunch",
+    "instructions_summary": "Assemble cooked chicken with lettuce in bread."
+  },
+  {
+    "name": "Rice and Beans",
+    "ingredients": ["rice", "beans", "garlic"],
+    "time_minutes": 20,
+    "cuisine": "Latin",
+    "diet_tags": ["vegetarian"],
+    "meal_type": "dinner",
+    "instructions_summary": "Cook rice and beans with garlic for flavor."
+  },
+  {
+    "name": "Pancakes",
+    "ingredients": ["flour", "egg", "milk"],
+    "time_minutes": 15,
+    "cuisine": "American",
+    "diet_tags": ["vegetarian"],
+    "meal_type": "breakfast",
+    "instructions_summary": "Mix batter and cook pancakes on a pan."
+  },
+  {
+    "name": "Simple Ramen",
+    "ingredients": ["noodles", "egg", "soy sauce"],
+    "time_minutes": 10,
+    "cuisine": "Asian",
+    "diet_tags": [],
+    "meal_type": "dinner",
+    "instructions_summary": "Cook noodles and add egg and soy sauce."
   }
 ]
