@@ -1,0 +1,1 @@
+Backend, Frontend, Prompts, Data each owned by one teammate.

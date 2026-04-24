@@ -1,0 +1,22 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+<h1>Recipe Generator</h1>
+<input id="ingredients" placeholder="Enter ingredients"/>
+<button onclick="generate()">Generate</button>
+<pre id="output"></pre>
+<script>
+async function generate(){
+ const ingredients=document.getElementById("ingredients").value;
+ const res=await fetch("http://localhost:8000/generate-recipe",{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({ingredients})
+ });
+ const data=await res.json();
+ document.getElementById("output").innerText=JSON.stringify(data,null,2);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+[
+  {
+    "name": "Egg Rice",
+    "ingredients": [
+      "egg",
+      "rice"
+    ],
+    "steps": [
+      "cook rice",
+      "add egg"
+    ]
+  }
+]
