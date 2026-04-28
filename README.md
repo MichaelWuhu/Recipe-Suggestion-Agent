@@ -44,7 +44,6 @@ curl -X POST http://localhost:8000/generate-recipe \
 ```
 
 ## Next upgrades if you have time
-- add English/Japanese toggle
 - add cuisine and diet filters
 - replace simple overlap ranking with embeddings later
 - show full step-by-step recipe instructions in UI
